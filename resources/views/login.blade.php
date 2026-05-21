@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Login</title>
+
+    @vite(['resources/css/app.css', 'resources/js/app.js'])
+</head>
+
+<body class="bg-gray-100 flex items-center justify-center h-screen">
+
+    <div class="bg-white p-8 rounded-lg shadow-lg w-96">
+
+        <h1 class="text-2xl font-bold mb-6 text-center">
+            Login
+        </h1>
+
+        @if(session('error'))
+            <div class="bg-red-100 text-red-700 p-3 rounded mb-4">
+                {{ session('error') }}
+            </div>
+        @endif
+
+        <form method="POST" action="/login">
+
+            @csrf
+
+            <input
+                type="email"
+                name="email"
+                placeholder="Email"
+                class="w-full border p-3 rounded mb-4"
+            >
+
+            <input
+                type="password"
+                name="password"
+                placeholder="Password"
+                class="w-full border p-3 rounded mb-4"
+            >
+
+            <button
+                type="submit"
+                class="w-full bg-blue-600 text-white p-3 rounded"
+            >
+                Login
+            </button>
+
+        </form>
+
+    </div>
+
+</body>
+</html>
