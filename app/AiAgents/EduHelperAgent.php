@@ -6,11 +6,13 @@ use LarAgent\Agent;
 
 class EduHelperAgent extends Agent
 {
-    protected $model = 'gpt-4.1-nano';
+    protected $model = 'gemini-2.5-flash';
 
-    protected $history = 'in_memory';
+    protected $history = 'session'; 
+    protected $enableTruncation = true;
+    protected $truncationThreshold = 30000;
 
-    protected $provider = 'default';
+    protected $provider = 'gemini';
 
     protected $tools = [];
 
